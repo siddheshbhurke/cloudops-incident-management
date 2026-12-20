@@ -239,7 +239,13 @@ npm run build
 
 ## Application Screenshots
 
-Screenshots can be added to `docs/screenshots/` and referenced here.
+
+<img width="2804" height="1606" alt="image" src="https://github.com/user-attachments/assets/353b9a2d-9622-4f38-825f-b9bc3a033714" />
+<img width="2809" height="1576" alt="image" src="https://github.com/user-attachments/assets/9b487b78-3fea-4ba1-861a-704ddf5eee5b" />
+<img width="2831" height="1426" alt="image" src="https://github.com/user-attachments/assets/7daa8aca-f8ef-492e-854e-cb5bb256bf34" />
+<img width="2836" height="1596" alt="image" src="https://github.com/user-attachments/assets/c5c7ad8d-464d-49cc-b066-edbdafc3e556" />
+
+
 
 Suggested screenshots include:
 
