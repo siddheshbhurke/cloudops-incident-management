@@ -2,15 +2,31 @@
 
 A full-stack incident management platform built using the MERN stack. It provides role-based access, incident tracking, assignment workflows, lifecycle management, and dashboard visibility.
 
+## Live Demo
+
+| Component | Link |
+|---|---|
+| **Frontend Application** | [Open CloudOps](https://cloudops-incident-management.vercel.app/login) |
+| **Backend API** | [Render API](https://cloudops-incident-management.onrender.com/) |
+| **API Health Check** | [Check API Health](https://cloudops-incident-management.onrender.com/api/health) |
+| **Source Code** | [GitHub Repository](https://github.com/siddheshbhurke/cloudops-incident-management) |
+
+**Deployment Architecture:**
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+
+*Note: The free Render backend may spin down after inactivity, so the first request after an idle period can take longer.*
+
 ## Features
 
 - **Authentication:** Secure user registration and login using JWT.
-- **Role-based access control:** Separate Admin and Engineer permissions.
-- **Incident management:** Create, view, update, assign, and delete incidents.
-- **Incident lifecycle:** Track status, priority, resolution, reopening, and activity history.
+- **Role-Based Access Control:** Separate Admin and Engineer permissions.
+- **Incident Management:** Create, view, update, assign, and delete incidents.
+- **Incident Lifecycle:** Track status, priority, resolution, reopening, and activity history.
 - **Dashboard:** Centralized incident statistics and operational visibility.
-- **User management:** View users and manage incident assignments.
-- **Concurrency handling:** Protect incident updates against conflicting modifications.
+- **User Management:** View users and manage incident assignments.
+- **Concurrency Handling:** Protect incident updates against conflicting modifications.
 
 ## Tech Stack
 
@@ -24,14 +40,15 @@ A full-stack incident management platform built using the MERN stack. It provide
 | Security | Helmet, CORS |
 | Backend Testing | Jest, Supertest, mongodb-memory-server |
 | Frontend Testing | Vitest, React Testing Library |
+| Hosting | Vercel, Render, MongoDB Atlas |
 | Development | Git, GitHub, Code0 |
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    U[User] --> FE[React Frontend]
-    FE --> API[Express REST API]
+    U[User] --> FE[React Frontend - Vercel]
+    FE --> API[Express REST API - Render]
     API --> AUTH[JWT Authentication]
     API --> RBAC[Role-Based Access Control]
     API --> CTRL[Controllers]
@@ -71,8 +88,6 @@ frigga/
 
 ## Prerequisites
 
-Install the following before running the project:
-
 - Node.js and npm
 - MongoDB Atlas account or a compatible MongoDB instance
 - Git
@@ -109,9 +124,7 @@ cd ..
 
 ## Environment Configuration
 
-Create a `.env` file inside the `server/` directory.
-
-Configure the required environment variables based on the backend configuration:
+Create a `.env` file inside the `server/` directory:
 
 ```env
 PORT=5000
@@ -121,35 +134,48 @@ JWT_SECRET=your_secure_jwt_secret
 JWT_EXPIRES_IN=1d
 ```
 
-Keep your actual credentials private. Never commit `.env` files or expose database credentials and JWT secrets.
+Keep actual credentials private. Never commit `.env` files or expose database credentials and JWT secrets.
 
-If the frontend API URL needs to be configured separately, create `client/.env`:
+For local frontend development, create `client/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
+For deployment, configure `VITE_API_URL` in Vercel:
+
+```env
+VITE_API_URL=https://cloudops-incident-management.onrender.com/api
+```
+
+Configure the backend environment variables in Render's dashboard. Set `NODE_ENV=production`, `MONGO_URI` to your MongoDB Atlas connection string, `JWT_SECRET` to a strong secret, and `CLIENT_URL` to the deployed frontend origin:
+
+```text
+https://cloudops-incident-management.vercel.app
+```
+
+Do not include `/login` or another route in `CLIENT_URL`.
+
 ## Running the Application
 
-### Option 1: Single-command startup (Recommended)
+### Option 1: Single-Command Startup (Recommended)
 
-The repository includes a PowerShell startup script named `run.ps1` in the project root.
+The repository includes a PowerShell startup script named `run.ps1` in the project root. It launches the backend and frontend in separate PowerShell windows.
 
-It launches the backend and frontend in separate PowerShell windows, allowing their logs to remain visible independently.
-
-From the project root, execute:
+From the project root:
 
 ```powershell
 .\run.ps1
 ```
 
-If PowerShell blocks script execution, use:
+If PowerShell blocks script execution:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\run.ps1
 ```
 
 The script:
+
 1. Checks that Node.js/npm is available.
 2. Validates the `server/` and `client/` directories.
 3. Checks that both packages define a `dev` script.
@@ -165,7 +191,7 @@ Expected local addresses:
 
 **Prerequisite:** Run `npm install` in both `server/` and `client/` before using the startup script. Ensure the backend `.env` file is configured.
 
-### Option 2: Start services manually
+### Option 2: Start Services Manually
 
 Backend:
 
@@ -183,12 +209,9 @@ npm run dev
 
 ## Initial Admin Setup
 
-The project includes an admin creation script.
-
-From the backend directory:
+The project includes an admin creation script. From the backend directory:
 
 ```powershell
-cd server
 node scripts/createAdmin.js
 ```
 
@@ -216,9 +239,9 @@ npm run build
 
 ## Application Screenshots
 
-Add actual application screenshots to `docs/screenshots/` and reference them here when available.
+Screenshots can be added to `docs/screenshots/` and referenced here.
 
-Suggested screenshots:
+Suggested screenshots include:
 
 - Login page
 - Dashboard
@@ -229,17 +252,15 @@ Suggested screenshots:
 
 ## Code0-Assisted Development
 
-Code0 was used as a development assistant during the implementation of the platform.
+Code0 was used as a development assistant during implementation. Key development activities included:
 
-Key development activities included:
+1. **Repository Analysis:** Understanding the project structure and implementation context.
+2. **Incident API Development:** Implementing incident CRUD operations and API workflows.
+3. **Lifecycle and Audit Workflows:** Supporting assignment, resolution, reopening, and activity tracking.
+4. **Backend Testing:** Developing and validating API tests, including authorization and concurrency scenarios.
+5. **Frontend Integration:** Supporting integration between React interfaces and backend APIs.
 
-1. **Repository analysis:** Understanding the existing project structure and implementation context.
-2. **Incident API development:** Implementing incident CRUD operations and API workflows.
-3. **Lifecycle and audit workflows:** Supporting assignment, resolution, reopening, and activity tracking.
-4. **Backend testing:** Developing and validating API tests, including authorization and concurrency scenarios.
-5. **Frontend integration:** Supporting integration between React interfaces and backend APIs.
-
-All generated and assisted changes were reviewed and validated as part of the development workflow.
+Generated and assisted changes were reviewed and validated as part of the development workflow.
 
 ## Security Considerations
 
